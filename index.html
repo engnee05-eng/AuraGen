@@ -286,12 +286,33 @@
       transition: width .25s ease;
     }
 
-    /* Main form workspace */
+    /* Main form workspace + sticky right-side Field Assistance */
     .main-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr) 300px;
       gap: 16px;
       align-items: start;
+    }
+    .assistance-aside {
+      position: sticky;
+      top: 16px;
+      padding: 16px;
+    }
+    .assistance-aside h2 {
+      margin: 0 0 10px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--ink-2);
+    }
+    .aside-empty {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+      padding: 10px 12px;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
     }
     .card {
       padding: 24px;
@@ -1231,6 +1252,11 @@
         <div class="success-toast" id="toast" role="status" aria-live="polite" hidden></div>
       </section>
 
+      <aside class="card assistance-aside" id="assistanceAside" aria-label="Field Assistance">
+        <h2>Field Assistance</h2>
+        <div id="asideFieldGuide" class="aside-empty">Select any field or dropdown to see its tip and example here—always visible while you choose.</div>
+      </aside>
+
     </div>
 
     <!-- Dedicated About Model & Telemetry Page -->
@@ -1533,8 +1559,34 @@
       return "";
     }
 
+    function updateAsideGuide(fieldLabel, guide, example, issueHint = "") {
+      const aside = $("asideFieldGuide");
+      if (!aside) return;
+      if (!fieldLabel) {
+        aside.className = "aside-empty";
+        aside.textContent = "Select any field or dropdown to see its tip and example here—always visible while you choose.";
+        return;
+      }
+      aside.className = "";
+      const issueBlock = issueHint
+        ? `<div class="copilot-row issue"><span class="copilot-badge-issue">Try this</span><span>${escapeHtml(issueHint)}</span></div>`
+        : "";
+      aside.innerHTML = `
+        <div class="copilot-header">
+          <strong style="font-size:12.5px;color:var(--ink);">${escapeHtml(fieldLabel)}</strong>
+        </div>
+        ${issueBlock}
+        <div class="copilot-row">
+          <span class="copilot-badge-tip">What to do</span>
+          <span class="copilot-text">${escapeHtml(guide)}</span>
+        </div>
+        ${example ? `<div class="copilot-row example"><span class="copilot-badge-example">Example</span><span class="copilot-example-val">${escapeHtml(example)}</span></div>` : ""}
+      `;
+    }
+
     function renderCopilotContent(copilotEl, fieldLabel, guide, example, issueHint = "") {
-      const body = copilotEl.querySelector(".copilot-body");
+      updateAsideGuide(fieldLabel, guide, example, issueHint);
+      const body = copilotEl ? copilotEl.querySelector(".copilot-body") : null;
       const issueBlock = issueHint
         ? `<div class="copilot-row issue"><span class="copilot-badge-issue">Try this</span><span>${escapeHtml(issueHint)}</span></div>`
         : "";
