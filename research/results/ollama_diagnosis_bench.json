@@ -1,0 +1,194 @@
+{
+  "installed": [
+    "qwen2.5:0.5b",
+    "auragen-ui:latest",
+    "qwen2.5:1.5b",
+    "llama3.2:3b",
+    "mashriram/sarvam-1:latest"
+  ],
+  "models": {
+    "qwen2.5:0.5b": {
+      "cold_total_ms": 19244.1,
+      "cold_ttft_ms": 7281.8,
+      "warm_p50_ms": 16658.3,
+      "warm_p95_ms": 18470.5,
+      "warm_ttft_p50_ms": 5236.8,
+      "warm_tok_per_sec": 14.12,
+      "json_valid_rate": 1.0,
+      "strategy_valid_rate": 0.0,
+      "expected_match_rate": 0.0,
+      "runs": [
+        {
+          "case": "validation_fmt",
+          "total_ms": 19244.1,
+          "ttft_ms": 7281.8,
+          "eval_tokens": 61,
+          "tok_per_sec": 12.99,
+          "json_valid": true,
+          "strategy_valid": false,
+          "expected_strategy_match": false,
+          "predicted_strategy": "one of guided_wizard,single_column_focus,progressive_disclosure,contextual_guided_input,error_correction_workflow,contextual_explanation",
+          "cause": "invalid id number"
+        },
+        {
+          "case": "hesitation",
+          "total_ms": 18470.5,
+          "ttft_ms": 6896.0,
+          "eval_tokens": 60,
+          "tok_per_sec": 12.59,
+          "json_valid": true,
+          "strategy_valid": false,
+          "expected_strategy_match": false,
+          "predicted_strategy": "one of guided_wizard,single_column_focus,progressive_disclosure,contextual_guided_input,error_correction_workflow,contextual_explanation",
+          "cause": "policy error"
+        },
+        {
+          "case": "nav_loop",
+          "total_ms": 16589.5,
+          "ttft_ms": 5236.8,
+          "eval_tokens": 61,
+          "tok_per_sec": 13.94,
+          "json_valid": true,
+          "strategy_valid": false,
+          "expected_strategy_match": false,
+          "predicted_strategy": "one of guided_wizard,single_column_focus,progressive_disclosure,contextual_guided_input,error_correction_workflow,contextual_explanation",
+          "cause": "navigation loop confusion"
+        },
+        {
+          "case": "rage_click",
+          "total_ms": 16658.3,
+          "ttft_ms": 4463.4,
+          "eval_tokens": 64,
+          "tok_per_sec": 15.82,
+          "json_valid": true,
+          "strategy_valid": false,
+          "expected_strategy_match": false,
+          "predicted_strategy": "one of guided_wizard,single_column_focus,progressive_disclosure,contextual_guided_input,error_correction_workflow,contextual_explanation",
+          "cause": "short root cause"
+        }
+      ]
+    },
+    "qwen2.5:1.5b": {
+      "cold_total_ms": 32429.3,
+      "cold_ttft_ms": 19434.3,
+      "warm_p50_ms": 19819.2,
+      "warm_p95_ms": 20440.2,
+      "warm_ttft_p50_ms": 7042.2,
+      "warm_tok_per_sec": 10.71,
+      "json_valid_rate": 1.0,
+      "strategy_valid_rate": 0.0,
+      "expected_match_rate": 0.0,
+      "runs": [
+        {
+          "case": "validation_fmt",
+          "total_ms": 32429.3,
+          "ttft_ms": 19434.3,
+          "eval_tokens": 61,
+          "tok_per_sec": 10.31,
+          "json_valid": true,
+          "strategy_valid": false,
+          "expected_strategy_match": false,
+          "predicted_strategy": "one of guided_wizard,single_column_focus,progressive_disclosure,contextual_guided_input,error_correction_workflow,contextual_explanation",
+          "cause": "short root cause"
+        },
+        {
+          "case": "hesitation",
+          "total_ms": 19819.2,
+          "ttft_ms": 7042.2,
+          "eval_tokens": 60,
+          "tok_per_sec": 10.05,
+          "json_valid": true,
+          "strategy_valid": false,
+          "expected_strategy_match": false,
+          "predicted_strategy": "one of guided_wizard,single_column_focus,progressive_disclosure,contextual_guided_input,error_correction_workflow,contextual_explanation",
+          "cause": "short root cause"
+        },
+        {
+          "case": "nav_loop",
+          "total_ms": 20440.2,
+          "ttft_ms": 7890.6,
+          "eval_tokens": 62,
+          "tok_per_sec": 10.6,
+          "json_valid": true,
+          "strategy_valid": false,
+          "expected_strategy_match": false,
+          "predicted_strategy": "one of guided_wizard,single_column_focus,progressive_disclosure,contextual_guided_input,error_correction_workflow,contextual_explanation",
+          "cause": "short root cause"
+        },
+        {
+          "case": "rage_click",
+          "total_ms": 17014.5,
+          "ttft_ms": 5943.1,
+          "eval_tokens": 61,
+          "tok_per_sec": 11.47,
+          "json_valid": true,
+          "strategy_valid": false,
+          "expected_strategy_match": false,
+          "predicted_strategy": "one of guided_wizard,single_column_focus,progressive_disclosure,contextual_guided_input,error_correction_workflow,contextual_explanation",
+          "cause": "short root cause"
+        }
+      ]
+    },
+    "auragen-ui:latest": {
+      "cold_total_ms": 27511.9,
+      "cold_ttft_ms": 17629.1,
+      "warm_p50_ms": 18929.1,
+      "warm_p95_ms": 23571.6,
+      "warm_ttft_p50_ms": 6311.1,
+      "warm_tok_per_sec": 8.88,
+      "json_valid_rate": 1.0,
+      "strategy_valid_rate": 0.0,
+      "expected_match_rate": 0.0,
+      "runs": [
+        {
+          "case": "validation_fmt",
+          "total_ms": 27511.9,
+          "ttft_ms": 17629.1,
+          "eval_tokens": 47,
+          "tok_per_sec": 9.16,
+          "json_valid": true,
+          "strategy_valid": false,
+          "expected_strategy_match": false,
+          "predicted_strategy": "one_of,kindergarten",
+          "cause": "incorrect input format"
+        },
+        {
+          "case": "hesitation",
+          "total_ms": 18929.1,
+          "ttft_ms": 6757.1,
+          "eval_tokens": 60,
+          "tok_per_sec": 9.01,
+          "json_valid": true,
+          "strategy_valid": false,
+          "expected_strategy_match": false,
+          "predicted_strategy": "one of guided_wizard,single_column_focus,progressive_disclosure,contextual_guided_input,error_correction_workflow,contextual_explanation",
+          "cause": "user hesitation"
+        },
+        {
+          "case": "nav_loop",
+          "total_ms": 18303.9,
+          "ttft_ms": 6081.9,
+          "eval_tokens": 60,
+          "tok_per_sec": 9.03,
+          "json_valid": true,
+          "strategy_valid": false,
+          "expected_strategy_match": false,
+          "predicted_strategy": "one of guided_wizard,single_column_focus,progressive_disclosure,contextual_guided_input,error_correction_workflow,contextual_explanation",
+          "cause": "navigation layout issue"
+        },
+        {
+          "case": "rage_click",
+          "total_ms": 23571.6,
+          "ttft_ms": 6311.1,
+          "eval_tokens": 80,
+          "tok_per_sec": 8.61,
+          "json_valid": true,
+          "strategy_valid": false,
+          "expected_strategy_match": false,
+          "predicted_strategy": "one of guided_wizard,single_column_focus,progressive_disclosure,contextual_guided_input,error_correction_workflow,contextual_explanation",
+          "cause": "user interaction pattern"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: auragen-adaptive-ui
+    runtime: python
+    plan: free
+    buildCommand: pip install --no-cache-dir -r requirements.txt
+    startCommand: uvicorn server:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
+      - key: PYTHONDONTWRITEBYTECODE
+        value: "1"
+      - key: LLM_PROVIDER
+        value: fallback
+      - key: OLLAMA_ENABLED
+        value: "false"
+      - key: OMP_NUM_THREADS
+        value: "1"
+      - key: OPENBLAS_NUM_THREADS
+        value: "1"
+      - key: REMOTE_INFERENCE_CONSENT
+        value: "false"

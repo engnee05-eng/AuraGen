@@ -1,0 +1,99 @@
+{
+  "modelType": "HistGradientBoosting (Calibrated Sigmoid)",
+  "features": [
+    "cursor_velocity",
+    "erratic_bursts",
+    "idle_seconds",
+    "active_error_idle",
+    "click_error_rate",
+    "same_control_clicks",
+    "validation_errors",
+    "rapid_submit_count",
+    "field_switches",
+    "revisit_ratio",
+    "edit_churn_rate",
+    "completion_ratio",
+    "progress_rate",
+    "typing_steadiness"
+  ],
+  "classes": [
+    "normal",
+    "deliberate",
+    "genuine_struggle"
+  ],
+  "assistThreshold": 0.65,
+  "datasetSamples": 12000,
+  "metrics": {
+    "testAccuracy": 0.9992,
+    "testMacroF1": 0.9991,
+    "strugglePrecision": 1.0,
+    "struggleRecall": 0.9988,
+    "struggleEce": 0.0015,
+    "deliberateFalsePositiveRate": 0.0,
+    "normalFalsePositiveRate": 0.0,
+    "confusionMatrix": [
+      [
+        838,
+        2,
+        0
+      ],
+      [
+        0,
+        720,
+        0
+      ],
+      [
+        0,
+        0,
+        840
+      ]
+    ]
+  },
+  "benchmarks": {
+    "HistGradientBoosting": {
+      "cv_macro_f1": 0.9968,
+      "cv_deliberate_fpr": 0.0
+    },
+    "RandomForest": {
+      "cv_macro_f1": 0.9976,
+      "cv_deliberate_fpr": 0.0
+    },
+    "LogisticRegression": {
+      "cv_macro_f1": 0.965,
+      "cv_deliberate_fpr": 0.0
+    }
+  },
+  "classificationReport": {
+    "normal": {
+      "precision": 1.0,
+      "recall": 0.9976190476190476,
+      "f1-score": 0.99880810488677,
+      "support": 840.0
+    },
+    "deliberate": {
+      "precision": 0.997229916897507,
+      "recall": 1.0,
+      "f1-score": 0.9986130374479889,
+      "support": 720.0
+    },
+    "genuine_struggle": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 840.0
+    },
+    "accuracy": 0.9991666666666666,
+    "macro avg": {
+      "precision": 0.9990766389658358,
+      "recall": 0.9992063492063492,
+      "f1-score": 0.999140380778253,
+      "support": 2400.0
+    },
+    "weighted avg": {
+      "precision": 0.999168975069252,
+      "recall": 0.9991666666666666,
+      "f1-score": 0.9991667479447661,
+      "support": 2400.0
+    }
+  }
+}

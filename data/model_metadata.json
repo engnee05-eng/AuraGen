@@ -1,0 +1,299 @@
+{
+  "version": "2.3.0",
+  "trainedAt": "2026-12-23T13:53:04.644906+00:00",
+  "selectedModel": "HistGradientBoostingClassifier (Grouped Sigmoid Calibrated)",
+  "workloadModel": "HistGradientBoostingRegressor",
+  "categoricalFeatures": [
+    0
+  ],
+  "monotonicConstraints": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "nativeNanRouting": true,
+  "featureNames": [
+    "task_code",
+    "error_rate_10s",
+    "error_rate_30s",
+    "trailing_failure_streak",
+    "max_retry_30s",
+    "max_idle_s_10s",
+    "error_coupled_idle_s_30s",
+    "undo_backspace_ratio_30s",
+    "misclick_ratio_30s",
+    "task_revisit_ratio_30s",
+    "action_velocity_10s",
+    "action_velocity_drop",
+    "cursor_bursts_10s",
+    "mean_cursor_velocity_10s",
+    "mean_dwell_s_30s",
+    "cursor_vel_z_user",
+    "hr_z_user",
+    "hrv_z_user",
+    "eda_z_user",
+    "gaze_fixation_z_user",
+    "delta_error_rate",
+    "delta_idle_s"
+  ],
+  "windowCount": 2175,
+  "workloadWindowCount": 2175,
+  "realTutorTraceWindows": 0,
+  "tutortraceBenchmarkedWindows": 87439,
+  "realProductionWindows": 0,
+  "loggedProductionWindowsAvailable": 0,
+  "subjectCount": 36,
+  "syntheticFraction": 1.0,
+  "thresholds": {
+    "issue_threshold": 0.6,
+    "load_threshold": 0.44,
+    "precision": 0.9983,
+    "recall": 0.9901,
+    "f1": 0.9942,
+    "deliberate_fpr": 0.0
+  },
+  "deployedPolicyMetrics": {
+    "protocol": "Nested Subject-Isolated GroupKFold",
+    "precision": 1.0,
+    "recall": 0.9768,
+    "f1": 0.9883,
+    "deliberate_fpr": 0.0,
+    "median_issue_threshold": 0.6,
+    "median_load_threshold": 0.44
+  },
+  "primaryMetrics": {
+    "cv": "GroupKFold (5 folds)",
+    "precision": 0.995,
+    "recall": 0.9934,
+    "f1": 0.9942,
+    "roc_auc": 0.9999,
+    "pr_auc": 0.9998,
+    "log_loss": 0.0149,
+    "brier_score": 0.0031,
+    "ece": 0.0074,
+    "threshold_tradeoffs": [
+      {
+        "threshold": 0.4,
+        "precision": 0.9934,
+        "recall": 0.9934,
+        "f1": 0.9934,
+        "deliberate_fpr": 0.0
+      },
+      {
+        "threshold": 0.5,
+        "precision": 0.995,
+        "recall": 0.9934,
+        "f1": 0.9942,
+        "deliberate_fpr": 0.0
+      },
+      {
+        "threshold": 0.6,
+        "precision": 0.9983,
+        "recall": 0.9901,
+        "f1": 0.9942,
+        "deliberate_fpr": 0.0
+      },
+      {
+        "threshold": 0.65,
+        "precision": 1.0,
+        "recall": 0.9868,
+        "f1": 0.9933,
+        "deliberate_fpr": 0.0
+      },
+      {
+        "threshold": 0.7,
+        "precision": 1.0,
+        "recall": 0.9834,
+        "f1": 0.9917,
+        "deliberate_fpr": 0.0
+      },
+      {
+        "threshold": 0.75,
+        "precision": 1.0,
+        "recall": 0.9801,
+        "f1": 0.99,
+        "deliberate_fpr": 0.0
+      },
+      {
+        "threshold": 0.8,
+        "precision": 1.0,
+        "recall": 0.9768,
+        "f1": 0.9883,
+        "deliberate_fpr": 0.0
+      },
+      {
+        "threshold": 0.85,
+        "precision": 1.0,
+        "recall": 0.9735,
+        "f1": 0.9866,
+        "deliberate_fpr": 0.0
+      }
+    ],
+    "deliberate_fpr_at_0_5": 0.0
+  },
+  "tutortraceRealMetrics": {
+    "cv": "GroupKFold (5 folds)",
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "roc_auc": 0.7828,
+    "pr_auc": 0.1284,
+    "log_loss": 0.163,
+    "brier_score": 0.0419,
+    "ece": 0.0009,
+    "threshold_tradeoffs": [
+      {
+        "threshold": 0.4,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "deliberate_fpr": 0.0
+      },
+      {
+        "threshold": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "deliberate_fpr": 0.0
+      },
+      {
+        "threshold": 0.6,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "deliberate_fpr": 0.0
+      },
+      {
+        "threshold": 0.65,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "deliberate_fpr": 0.0
+      },
+      {
+        "threshold": 0.7,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "deliberate_fpr": 0.0
+      },
+      {
+        "threshold": 0.75,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "deliberate_fpr": 0.0
+      },
+      {
+        "threshold": 0.8,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "deliberate_fpr": 0.0
+      },
+      {
+        "threshold": 0.85,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "deliberate_fpr": 0.0
+      }
+    ],
+    "deliberate_fpr_at_0_5": 0.0
+  },
+  "baselineMetrics": {
+    "LogisticRegression_Calibrated": {
+      "cv": "GroupKFold (5 folds)",
+      "precision": 0.995,
+      "recall": 0.9801,
+      "f1": 0.9875,
+      "roc_auc": 0.9999,
+      "pr_auc": 0.9996,
+      "log_loss": 0.0215,
+      "brier_score": 0.0051,
+      "ece": 0.0104,
+      "threshold_tradeoffs": [
+        {
+          "threshold": 0.4,
+          "precision": 0.9917,
+          "recall": 0.9834,
+          "f1": 0.9875,
+          "deliberate_fpr": 0.0
+        },
+        {
+          "threshold": 0.5,
+          "precision": 0.995,
+          "recall": 0.9801,
+          "f1": 0.9875,
+          "deliberate_fpr": 0.0
+        },
+        {
+          "threshold": 0.6,
+          "precision": 0.9966,
+          "recall": 0.9785,
+          "f1": 0.9875,
+          "deliberate_fpr": 0.0
+        },
+        {
+          "threshold": 0.65,
+          "precision": 1.0,
+          "recall": 0.9752,
+          "f1": 0.9874,
+          "deliberate_fpr": 0.0
+        },
+        {
+          "threshold": 0.7,
+          "precision": 1.0,
+          "recall": 0.9735,
+          "f1": 0.9866,
+          "deliberate_fpr": 0.0
+        },
+        {
+          "threshold": 0.75,
+          "precision": 1.0,
+          "recall": 0.9652,
+          "f1": 0.9823,
+          "deliberate_fpr": 0.0
+        },
+        {
+          "threshold": 0.8,
+          "precision": 1.0,
+          "recall": 0.9603,
+          "f1": 0.9797,
+          "deliberate_fpr": 0.0
+        },
+        {
+          "threshold": 0.85,
+          "precision": 1.0,
+          "recall": 0.9387,
+          "f1": 0.9684,
+          "deliberate_fpr": 0.0
+        }
+      ],
+      "deliberate_fpr_at_0_5": 0.0
+    }
+  },
+  "workloadMetrics": {
+    "mae": 0.0419,
+    "rmse": 0.0682
+  }
+}

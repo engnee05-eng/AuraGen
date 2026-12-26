@@ -1,0 +1,23 @@
+{
+  "type": "manual_browser_end_to_end_validation",
+  "date": "2026-12-24",
+  "application": "http://127.0.0.1:8765/",
+  "browser": "Codex in-app browser",
+  "synthetic_only": true,
+  "checks": {
+    "initial_form_rendered": true,
+    "guided_steps_toggle": true,
+    "fictional_form_value_preserved_across_layouts": true,
+    "validation_errors_triggered_intervention_prompt": true,
+    "accept_intervention_applied_guided_layout": true,
+    "dismiss_intervention_kept_full_form": true,
+    "field_guidance_rendered": true,
+    "proposal_submission_performed": false
+  },
+  "limits": [
+    "No participant data was entered.",
+    "No proposal was submitted.",
+    "Optional model-provider attempts failed to connect and the deterministic safe fallback rendered.",
+    "This manual run is separate from the unrun Playwright QA script."
+  ]
+}

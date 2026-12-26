@@ -1,0 +1,169 @@
+{
+  "disclaimer": "Controlled stochastic interaction benchmark (5 seeds x 350 episodes each); NOT a human user study.",
+  "n_seeds": 5,
+  "n_episodes_per_seed": 350,
+  "policies": {
+    "Static Interface (A)": {
+      "mean_reward": -0.057,
+      "std_reward": 0.0097,
+      "reward_ci95": [
+        -0.0655,
+        -0.0485
+      ],
+      "completion_rate": 0.5514,
+      "mean_error_reduction": -0.0178,
+      "mean_simulated_tlx": 67.78,
+      "improvement_rate": 0.0,
+      "rollback_rate": 0.0,
+      "learning_curve_bins_50": [
+        -0.0652,
+        -0.0554,
+        -0.0596,
+        -0.0414,
+        -0.0778,
+        -0.0498,
+        -0.0498
+      ]
+    },
+    "Random Strategy Baseline": {
+      "mean_reward": 0.5734,
+      "std_reward": 0.0122,
+      "reward_ci95": [
+        0.5627,
+        0.5841
+      ],
+      "completion_rate": 0.7177,
+      "mean_error_reduction": 0.0701,
+      "mean_simulated_tlx": 51.35,
+      "improvement_rate": 0.5423,
+      "rollback_rate": 0.2349,
+      "learning_curve_bins_50": [
+        0.6104,
+        0.5281,
+        0.5739,
+        0.5926,
+        0.5988,
+        0.5375,
+        0.5727
+      ]
+    },
+    "Rule-Based Adaptive (B)": {
+      "mean_reward": 0.7842,
+      "std_reward": 0.0092,
+      "reward_ci95": [
+        0.7761,
+        0.7923
+      ],
+      "completion_rate": 0.7971,
+      "mean_error_reduction": 0.098,
+      "mean_simulated_tlx": 44.6,
+      "improvement_rate": 0.9766,
+      "rollback_rate": 0.0,
+      "learning_curve_bins_50": [
+        0.7701,
+        0.7773,
+        0.7858,
+        0.8017,
+        0.7907,
+        0.795,
+        0.7689
+      ]
+    },
+    "LinUCB (Context-Free)": {
+      "mean_reward": 0.6841,
+      "std_reward": 0.0236,
+      "reward_ci95": [
+        0.6634,
+        0.7049
+      ],
+      "completion_rate": 0.7543,
+      "mean_error_reduction": 0.0884,
+      "mean_simulated_tlx": 48.36,
+      "improvement_rate": 0.7286,
+      "rollback_rate": 0.1023,
+      "learning_curve_bins_50": [
+        0.6587,
+        0.6757,
+        0.7015,
+        0.693,
+        0.6817,
+        0.7125,
+        0.6657
+      ]
+    },
+    "LinUCB (No Cost Penalty)": {
+      "mean_reward": 0.8245,
+      "std_reward": 0.0188,
+      "reward_ci95": [
+        0.808,
+        0.8411
+      ],
+      "completion_rate": 0.8126,
+      "mean_error_reduction": 0.1031,
+      "mean_simulated_tlx": 43.57,
+      "improvement_rate": 0.9074,
+      "rollback_rate": 0.0457,
+      "learning_curve_bins_50": [
+        0.6859,
+        0.816,
+        0.8262,
+        0.8603,
+        0.8595,
+        0.8504,
+        0.8734
+      ]
+    },
+    "LinUCB (alpha=1.2)": {
+      "mean_reward": 0.7878,
+      "std_reward": 0.0249,
+      "reward_ci95": [
+        0.766,
+        0.8096
+      ],
+      "completion_rate": 0.7937,
+      "mean_error_reduction": 0.0993,
+      "mean_simulated_tlx": 44.65,
+      "improvement_rate": 0.8669,
+      "rollback_rate": 0.0657,
+      "learning_curve_bins_50": [
+        0.6288,
+        0.7475,
+        0.788,
+        0.8323,
+        0.8438,
+        0.8414,
+        0.8329
+      ]
+    },
+    "LinUCB Closed-Loop (D)": {
+      "mean_reward": 0.832,
+      "std_reward": 0.0271,
+      "reward_ci95": [
+        0.8082,
+        0.8557
+      ],
+      "completion_rate": 0.8091,
+      "mean_error_reduction": 0.1059,
+      "mean_simulated_tlx": 43.25,
+      "improvement_rate": 0.9183,
+      "rollback_rate": 0.0423,
+      "learning_curve_bins_50": [
+        0.6853,
+        0.8143,
+        0.8449,
+        0.8622,
+        0.8782,
+        0.8781,
+        0.8607
+      ]
+    }
+  },
+  "wilcoxon_pvalues_D_greater_than": {
+    "Static Interface (A)": 0.0,
+    "Random Strategy Baseline": 0.0,
+    "Rule-Based Adaptive (B)": 0.0,
+    "LinUCB (Context-Free)": 0.0,
+    "LinUCB (No Cost Penalty)": 0.09020039,
+    "LinUCB (alpha=1.2)": 0.0
+  }
+}

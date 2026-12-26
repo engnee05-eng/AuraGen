@@ -1,0 +1,21 @@
+{
+  "dataset_version": "v1.0.0",
+  "generated_at_utc": "2026-12-26T14:14:35.444488+00:00",
+  "jsonl_file": "auragen_diagnosis_sft_v1.0.0.jsonl",
+  "sha256": "cc386362767a06e85a2aa2f1b1b52565b6b4874f132bfd04cd356324c4bbc6c6",
+  "total_records": 6,
+  "verified_real_human_records": 0,
+  "unverified_or_runtime_records": 6,
+  "duplicates_removed": 0,
+  "pii_redactions_applied": 0,
+  "skipped_invalid_records": 0,
+  "split_counts": {
+    "train": 6,
+    "val": 0,
+    "test": 0
+  },
+  "split_strategy": "deterministic_group_hash_70_15_15_by_session",
+  "training_eligible_for_gpu_qlora": false,
+  "training_ready_for_gpu_qlora": false,
+  "note": "200 verified human-study records is an initial eligibility threshold, NOT proof of statistical sufficiency. External GPU QLoRA fine-tuning should be evaluated against prompt-only and RAG-enhanced baselines on held-out participants."
+}

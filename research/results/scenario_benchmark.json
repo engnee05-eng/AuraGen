@@ -1,0 +1,212 @@
+{
+  "type": "deterministic_synthetic_scenario_benchmark",
+  "n": 11,
+  "seed": null,
+  "category_accuracy": 1.0,
+  "component_accuracy": 1.0,
+  "strategy_accuracy": 1.0,
+  "scenarios": [
+    {
+      "scenario": "confusing_field",
+      "expected_category": "validation_format_struggle",
+      "predicted_category": "validation_format_struggle",
+      "expected_component": "kyc:idNumber",
+      "predicted_component": "kyc:idNumber",
+      "expected_strategy": "error_correction_workflow",
+      "predicted_strategy": "error_correction_workflow",
+      "correct_category": true,
+      "correct_component": true,
+      "correct_strategy": true,
+      "no_intervention_route": false,
+      "confidence": 0.815,
+      "evidence": [
+        "max_retry_30s",
+        "error_rate_30s",
+        "undo_backspace_ratio_30s"
+      ]
+    },
+    {
+      "scenario": "repeated_validation",
+      "expected_category": "rage_repeat_failure",
+      "predicted_category": "rage_repeat_failure",
+      "expected_component": "contact:pincode",
+      "predicted_component": "contact:pincode",
+      "expected_strategy": "guided_wizard",
+      "predicted_strategy": "guided_wizard",
+      "correct_category": true,
+      "correct_component": true,
+      "correct_strategy": true,
+      "no_intervention_route": false,
+      "confidence": 0.815,
+      "evidence": [
+        "max_retry_30s",
+        "error_rate_30s",
+        "misclick_ratio_30s",
+        "cursor_bursts_10s"
+      ]
+    },
+    {
+      "scenario": "missing_prerequisite",
+      "expected_category": "hesitation_stall",
+      "predicted_category": "hesitation_stall",
+      "expected_component": "kyc:idNumber",
+      "predicted_component": "kyc:idNumber",
+      "expected_strategy": "contextual_guided_input",
+      "predicted_strategy": "contextual_guided_input",
+      "correct_category": true,
+      "correct_component": true,
+      "correct_strategy": true,
+      "no_intervention_route": false,
+      "confidence": 0.815,
+      "evidence": [
+        "error_coupled_idle_s_30s",
+        "max_idle_s_10s"
+      ]
+    },
+    {
+      "scenario": "difficult_navigation",
+      "expected_category": "navigation_loop_confusion",
+      "predicted_category": "navigation_loop_confusion",
+      "expected_component": "coverage:sumInsured",
+      "predicted_component": "coverage:sumInsured",
+      "expected_strategy": "single_column_focus",
+      "predicted_strategy": "single_column_focus",
+      "correct_category": true,
+      "correct_component": true,
+      "correct_strategy": true,
+      "no_intervention_route": false,
+      "confidence": 0.815,
+      "evidence": [
+        "task_revisit_ratio_30s"
+      ]
+    },
+    {
+      "scenario": "complex_workflow",
+      "expected_category": "navigation_loop_confusion",
+      "predicted_category": "navigation_loop_confusion",
+      "expected_component": "form:workflow",
+      "predicted_component": "form:workflow",
+      "expected_strategy": "single_column_focus",
+      "predicted_strategy": "single_column_focus",
+      "correct_category": true,
+      "correct_component": true,
+      "correct_strategy": true,
+      "no_intervention_route": false,
+      "confidence": 0.815,
+      "evidence": [
+        "task_revisit_ratio_30s"
+      ]
+    },
+    {
+      "scenario": "information_overload",
+      "expected_category": "exploration_unfamiliarity",
+      "predicted_category": "exploration_unfamiliarity",
+      "expected_component": "coverage:options",
+      "predicted_component": "coverage:options",
+      "expected_strategy": "contextual_explanation",
+      "predicted_strategy": "contextual_explanation",
+      "correct_category": true,
+      "correct_component": true,
+      "correct_strategy": true,
+      "no_intervention_route": false,
+      "confidence": 0.815,
+      "evidence": [
+        "undo_backspace_ratio_30s"
+      ]
+    },
+    {
+      "scenario": "unresponsive_control",
+      "expected_category": "rage_repeat_failure",
+      "predicted_category": "rage_repeat_failure",
+      "expected_component": "contact:submit",
+      "predicted_component": "contact:submit",
+      "expected_strategy": "guided_wizard",
+      "predicted_strategy": "guided_wizard",
+      "correct_category": true,
+      "correct_component": true,
+      "correct_strategy": true,
+      "no_intervention_route": false,
+      "confidence": 0.815,
+      "evidence": [
+        "max_retry_30s",
+        "misclick_ratio_30s",
+        "cursor_bursts_10s"
+      ]
+    },
+    {
+      "scenario": "accessibility_difficulty",
+      "expected_category": "accidental_input",
+      "predicted_category": "accidental_input",
+      "expected_component": "contact:pincode",
+      "predicted_component": "contact:pincode",
+      "expected_strategy": "progressive_disclosure",
+      "predicted_strategy": "progressive_disclosure",
+      "correct_category": true,
+      "correct_component": true,
+      "correct_strategy": true,
+      "no_intervention_route": false,
+      "confidence": 0.815,
+      "evidence": [
+        "misclick_ratio_30s"
+      ]
+    },
+    {
+      "scenario": "conflicting_preferences",
+      "expected_category": "validation_format_struggle",
+      "predicted_category": "validation_format_struggle",
+      "expected_component": "kyc:idNumber",
+      "predicted_component": "kyc:idNumber",
+      "expected_strategy": "error_correction_workflow",
+      "predicted_strategy": "error_correction_workflow",
+      "correct_category": true,
+      "correct_component": true,
+      "correct_strategy": true,
+      "no_intervention_route": false,
+      "confidence": 0.815,
+      "evidence": [
+        "error_rate_30s",
+        "undo_backspace_ratio_30s"
+      ]
+    },
+    {
+      "scenario": "incorrect_input",
+      "expected_category": "validation_format_struggle",
+      "predicted_category": "validation_format_struggle",
+      "expected_component": "kyc:idNumber",
+      "predicted_component": "kyc:idNumber",
+      "expected_strategy": "error_correction_workflow",
+      "predicted_strategy": "error_correction_workflow",
+      "correct_category": true,
+      "correct_component": true,
+      "correct_strategy": true,
+      "no_intervention_route": false,
+      "confidence": 0.815,
+      "evidence": [
+        "max_retry_30s",
+        "error_rate_30s"
+      ]
+    },
+    {
+      "scenario": "normal_no_intervention",
+      "expected_category": "calm_normal",
+      "predicted_category": "calm_normal",
+      "expected_component": "form",
+      "predicted_component": "form",
+      "expected_strategy": "progressive_disclosure",
+      "predicted_strategy": "progressive_disclosure",
+      "correct_category": true,
+      "correct_component": true,
+      "correct_strategy": true,
+      "no_intervention_route": true,
+      "confidence": 0.905,
+      "evidence": [
+        "mean_dwell_s_30s"
+      ]
+    }
+  ],
+  "limitations": [
+    "Expected labels are authored synthetic cases, not independent human annotations.",
+    "No browser execution or human outcome is measured.",
+    "Several scenario labels deliberately share the current deterministic profile rules."
+  ]
+}

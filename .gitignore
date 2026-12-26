@@ -1,0 +1,28 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.pytest-work/
+*.py[cod]
+
+# Secrets and environment files
+.env
+.env.*
+env.env
+*.env
+!.env.example
+secrets/
+*.pem
+*.key
+credentials.json
+service-account*.json
+
+# Data and logs (keep small trained model artifacts for cloud deployment; ignore local DB)
+data/*
+!data/cognitive_trigger_bundle.joblib
+!data/cognitive_load_model.joblib
+!data/cognitive_load_model.json
+!data/model_metadata.json
+data/auragen.db
+*.log
+*.tmp
+_codex_tmp_probe_*/

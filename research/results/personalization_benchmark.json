@@ -1,0 +1,71 @@
+{
+  "type": "automated_personalization_benchmark",
+  "disclaimer": "Deterministic cold-start policy test with identical friction input; NOT a human preference study.",
+  "problem_category": "validation_format_struggle",
+  "affected_component": "kyc:idNumber",
+  "distinct_strategies_selected": 2,
+  "distinct_route_tiers_selected": 2,
+  "minimal_ai_skips_llm": true,
+  "profiles": [
+    {
+      "profile": "beginner_guided_detailed",
+      "workflow_style": "step_by_step",
+      "explanation_length": "detailed",
+      "accessibility_mode": "standard",
+      "ai_assistance_level": "proactive",
+      "selected_strategy": "error_correction_workflow",
+      "route_tier": "lightweight_llm",
+      "preference_bonus_applied": 0.0,
+      "top3_scores": {
+        "error_correction_workflow": 1.57648,
+        "contextual_explanation": 1.46148,
+        "guided_wizard": 1.45648
+      }
+    },
+    {
+      "profile": "experienced_direct_compact",
+      "workflow_style": "direct",
+      "explanation_length": "short",
+      "accessibility_mode": "standard",
+      "ai_assistance_level": "balanced",
+      "selected_strategy": "error_correction_workflow",
+      "route_tier": "lightweight_llm",
+      "preference_bonus_applied": 0.12,
+      "top3_scores": {
+        "error_correction_workflow": 1.69648,
+        "contextual_guided_input": 1.48648,
+        "contextual_explanation": 1.36148
+      }
+    },
+    {
+      "profile": "accessibility_high_clarity",
+      "workflow_style": "step_by_step",
+      "explanation_length": "detailed",
+      "accessibility_mode": "high_clarity",
+      "ai_assistance_level": "balanced",
+      "selected_strategy": "contextual_explanation",
+      "route_tier": "lightweight_llm",
+      "preference_bonus_applied": 0.22,
+      "top3_scores": {
+        "contextual_explanation": 1.58148,
+        "error_correction_workflow": 1.57648,
+        "guided_wizard": 1.45648
+      }
+    },
+    {
+      "profile": "minimal_ai_autonomy",
+      "workflow_style": "direct",
+      "explanation_length": "short",
+      "accessibility_mode": "standard",
+      "ai_assistance_level": "minimal",
+      "selected_strategy": "error_correction_workflow",
+      "route_tier": "deterministic_logic",
+      "preference_bonus_applied": 0.12,
+      "top3_scores": {
+        "error_correction_workflow": 1.69648,
+        "contextual_guided_input": 1.48648,
+        "contextual_explanation": 1.36148
+      }
+    }
+  ]
+}

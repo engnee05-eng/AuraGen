@@ -1,0 +1,54 @@
+{
+  "endpoint_latencies_ms": {
+    "GET /api/field-guidance": {
+      "n": 12,
+      "median_ms": 14.99,
+      "p95_ms": 29.51,
+      "min_ms": 9.59,
+      "max_ms": 29.51
+    },
+    "POST /api/cognitive-score (probe)": {
+      "n": 12,
+      "median_ms": 1743.61,
+      "p95_ms": 5529.33,
+      "min_ms": 313.64,
+      "max_ms": 5529.33
+    },
+    "POST /api/adapt (cached/fallback)": {
+      "n": 12,
+      "median_ms": 8.44,
+      "p95_ms": 11.22,
+      "min_ms": 6.42,
+      "max_ms": 11.22
+    },
+    "GET /api/model-info": {
+      "n": 12,
+      "median_ms": 25.44,
+      "p95_ms": 43.93,
+      "min_ms": 17.45,
+      "max_ms": 43.93
+    }
+  },
+  "browser_qa": {
+    "calm_anti_nag_verified": true,
+    "state_preservation_checks": {
+      "policyType": true,
+      "sumInsured": true,
+      "fullName": true,
+      "email": true,
+      "pincode": true,
+      "idNumber": true,
+      "agree": true
+    },
+    "all_preserved": true,
+    "pdf_receipt_valid_header": true,
+    "pdf_receipt_bytes": 4071,
+    "screenshots": [
+      "ui_01_full_form_copilot.png",
+      "ui_02_cognitive_modal.png",
+      "ui_03_guided_wizard.png",
+      "ui_04_receipt_modal.png",
+      "ui_05_model_dashboard.png"
+    ]
+  }
+}
