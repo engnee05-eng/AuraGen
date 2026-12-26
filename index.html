@@ -2018,61 +2018,34 @@
         </div>
         <p class="help-copy">${escapeHtml(cause)}</p>
         <div class="help-next"><strong>Next step</strong><span>${escapeHtml(fieldHelp?.guide || nextStep)}</span>${showExample ? `<span>Example: ${escapeHtml(fieldHelp.example)}</span>` : ""}</div>
-        <p class="help-feedback-prompt">Was this helpful?</p>
-        <div class="help-feedback-actions">
-          <button type="button" id="btnDiagFixed" class="btn-primary">Yes, helped</button>
-          <button type="button" id="btnDiagRetry" class="btn-ghost">Still stuck</button>
-          <span id="diagOutcomeNote" role="status" aria-live="polite"></span>
-        </div>
       `;
       panel.hidden = false;
 
       const closeBtn = $("btnDiagClose");
       if (closeBtn) closeBtn.onclick = () => { panel.hidden = true; };
 
-      const fixedBtn = $("btnDiagFixed");
-      const retryBtn = $("btnDiagRetry");
-      if (fixedBtn) {
-        fixedBtn.onclick = async () => {
-          if (!activeEpisodeId || fixedBtn.disabled) return;
-          fixedBtn.disabled = true;
-          try {
-            const r = await fetch("/api/adaptation-outcome", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ episode_id: activeEpisodeId, user_feedback: "helpful" }),
-            });
-            if (!r.ok) throw new Error("Feedback could not be saved");
-            const out = await r.json();
-            log(`User reported this guidance helpful (reward=${out.reward}).`);
-            panel.innerHTML = `<span style="font-size:12px;color:#059669;font-weight:600;">Thanks — glad that helped!</span>`;
-            setTimeout(() => { if (panel) panel.hidden = true; }, 2200);
-          } catch {
-            fixedBtn.disabled = false;
-            if ($("diagOutcomeNote")) $("diagOutcomeNote").textContent = "Couldn't save that just now.";
-          }
-        };
-      }
-      if (retryBtn) {
-        retryBtn.onclick = async () => {
-          if (!activeEpisodeId || retryBtn.disabled) return;
-          retryBtn.disabled = true;
-          try {
-            const r = await fetch("/api/adaptation-outcome", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ episode_id: activeEpisodeId, user_feedback: "not_helpful" }),
-            });
-            if (!r.ok) throw new Error("Feedback could not be saved");
-            const detail = FIELD_DETAILS[fieldName] || fieldHelp?.guide || "Check the required fields in this section and use the examples beside them.";
-            const note = $("diagOutcomeNote");
-            if (note) note.textContent = detail;
-            $("btnDiagFixed").disabled = true;
-          } catch {
-            retryBtn.disabled = false;
-            if ($("diagOutcomeNote")) $("diagOutcomeNote").textContent = "I couldn't save that just now. Try the field example above.";
-          }
-        };
+      // Silently record real post-adaptation telemetry outcome so LinUCB learns
+      // automatically without cluttering the UI with manual feedback buttons.
+      const epForCheck = activeEpisodeId;
+      if (epForCheck) {
+        if (window._diagOutcomeTimer) clearTimeout(window._diagOutcomeTimer);
+        window._diagOutcomeTimer = setTimeout(() => {
+          if (activeEpisodeId !== epForCheck) return;
+          const tel = typeof collectTelemetry === "function" ? collectTelemetry() : {};
+          const postErrs = Number(tel.validationErrors || 0) > 0 ? Math.min(1, Number(tel.validationErrors) * 0.15) : 0;
+          fetch("/api/adaptation-outcome", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              episode_id: epForCheck,
+              post_errors: postErrs,
+              post_idle_s: Number(tel.idleSeconds || 0),
+              post_repeat_clicks: Number(tel.sameControlClicks || 0),
+              post_completed: postErrs === 0,
+              outcome_source: "auto_telemetry",
+            }),
+          }).catch(() => {});
+        }, 20000);
       }
     }
 
