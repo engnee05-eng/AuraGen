@@ -1559,7 +1559,7 @@
       return "";
     }
 
-    function updateAsideGuide(fieldLabel, guide, example, issueHint = "") {
+    function updateAsideGuide(fieldLabel, guide, example) {
       const aside = $("asideFieldGuide");
       if (!aside) return;
       if (!fieldLabel) {
@@ -1568,41 +1568,20 @@
         return;
       }
       aside.className = "";
-      const issueBlock = issueHint
-        ? `<div class="copilot-row issue"><span class="copilot-badge-issue">Try this</span><span>${escapeHtml(issueHint)}</span></div>`
-        : "";
+      aside.dataset.label = fieldLabel;
       aside.innerHTML = `
         <div class="copilot-header">
           <strong style="font-size:12.5px;color:var(--ink);">${escapeHtml(fieldLabel)}</strong>
         </div>
-        ${issueBlock}
         <div class="copilot-row">
-          <span class="copilot-badge-tip">What to do</span>
           <span class="copilot-text">${escapeHtml(guide)}</span>
         </div>
         ${example ? `<div class="copilot-row example"><span class="copilot-badge-example">Example</span><span class="copilot-example-val">${escapeHtml(example)}</span></div>` : ""}
       `;
     }
 
-    function renderCopilotContent(copilotEl, fieldLabel, guide, example, issueHint = "") {
+    function renderCopilotContent(_copilotEl, fieldLabel, guide, example, issueHint = "") {
       updateAsideGuide(fieldLabel, guide, example, issueHint);
-      const body = copilotEl ? copilotEl.querySelector(".copilot-body") : null;
-      const issueBlock = issueHint
-        ? `<div class="copilot-row issue"><span class="copilot-badge-issue">Try this</span><span>${escapeHtml(issueHint)}</span></div>`
-        : "";
-      if (body) {
-        body.innerHTML = `
-          ${issueBlock}
-          <div class="copilot-row">
-            <span class="copilot-badge-tip">What to do</span>
-            <span class="copilot-text">${escapeHtml(guide)}</span>
-          </div>
-          <div class="copilot-row example">
-            <span class="copilot-badge-example">Example</span>
-            <span class="copilot-example-val">${escapeHtml(example || "Standard value")}</span>
-          </div>
-        `;
-      }
     }
 
     function activateFieldCopilot(control, fieldName, fieldLabel, forceRefresh = false) {
@@ -1610,47 +1589,34 @@
       const diagnosisPanel = $("diagnosisPanel");
       if (diagnosisPanel && !diagnosisPanel.hidden && currentActiveFieldName === fieldName && !forceRefresh) return;
       if (diagnosisPanel && currentActiveFieldName !== fieldName) diagnosisPanel.hidden = true;
-      document.querySelectorAll(".active-field-copilot[hidden]").forEach(el => { el.hidden = false; });
       const issueHint = getControlIssueHint(control, fieldName, fieldLabel);
       const cacheKey = getFieldCacheKey(fieldName, control);
       const subType = fieldName === "idNumber" ? getSelectedIdType(control) : "";
-      if (!forceRefresh && currentActiveFieldName === fieldName && document.getElementById(`copilot-${fieldName}`)) {
-        const activeEl = document.getElementById(`copilot-${fieldName}`);
+      if (!forceRefresh && currentActiveFieldName === fieldName) {
         const known = clientFieldCache.get(cacheKey) || getDynamicFieldTip(fieldName, fieldLabel, control);
         if (known && issueHint) {
-          if (activeEl) renderCopilotContent(activeEl, fieldLabel, known.guide, known.example, issueHint);
+          updateAsideGuide(fieldLabel, known.guide, known.example, issueHint);
         }
         return;
       }
       currentActiveFieldName = fieldName;
       document.querySelectorAll(".active-field-copilot").forEach(el => el.remove());
 
-      const parent = control.closest(".field") || control.closest(".consent-row") || control.parentElement;
-      const copilot = document.createElement("div");
-      copilot.className = "active-field-copilot";
-      copilot.id = `copilot-${fieldName}`;
-      copilot.dataset.label = fieldLabel;
-      copilot.innerHTML = `
-        <div class="copilot-header"><strong>Help with ${escapeHtml(fieldLabel)}</strong></div>
-        <div class="copilot-body"><div class="copilot-loading"><span class="copilot-spinner"></span><span>Finding a useful example...</span></div></div>
-      `;
-      parent.append(copilot);
-
       if (clientFieldCache.has(cacheKey)) {
         const cached = clientFieldCache.get(cacheKey);
-        if (copilot) renderCopilotContent(copilot, fieldLabel, cached.guide, cached.example, issueHint);
+        updateAsideGuide(fieldLabel, cached.guide, cached.example, issueHint);
         return;
       }
 
       const instantTip = getDynamicFieldTip(fieldName, fieldLabel, control);
-      if (copilot) renderCopilotContent(copilot, fieldLabel, instantTip.guide, instantTip.example, issueHint);
+      updateAsideGuide(fieldLabel, instantTip.guide, instantTip.example, issueHint);
       if (Object.hasOwn(LOCAL_FIELD_TIPS, fieldName)) return;
 
       const errorCode = issueHint ? getValidityErrorType(control) || "invalid" : "";
       const applyFallback = () => {
         if (!clientFieldCache.has(cacheKey) && currentActiveFieldName === fieldName) {
           const hintNow = getControlIssueHint(control, fieldName, fieldLabel);
-          if (copilot && copilot.isConnected) renderCopilotContent(copilot, fieldLabel, instantTip.guide, instantTip.example, hintNow);
+          updateAsideGuide(fieldLabel, instantTip.guide, instantTip.example, hintNow);
         }
       };
 
@@ -1673,7 +1639,7 @@
                 clientFieldCache.set(cacheKey, { guide, example });
               }
               if (currentActiveFieldName === fieldName) {
-                if (copilot && copilot.isConnected) renderCopilotContent(copilot, fieldLabel, guide, example, hint);
+                updateAsideGuide(fieldLabel, guide, example, hint);
                 log(`Loaded guidance for ${fieldLabel}.`);
               }
             }
@@ -1839,15 +1805,13 @@
           control.addEventListener("input", () => {
             const known = clientFieldCache.get(getFieldCacheKey(name, control)) || getDynamicFieldTip(name, fieldLabel, control);
             const hint = getControlIssueHint(control, name, fieldLabel);
-            const el = document.getElementById(`copilot-${name}`);
-            if (el) renderCopilotContent(el, fieldLabel, known.guide, known.example, hint);
+            if (currentActiveFieldName === name) updateAsideGuide(fieldLabel, known.guide, known.example, hint);
           });
           control.addEventListener("focusout", () => {
             touchedFields.add(name);
             const known = clientFieldCache.get(getFieldCacheKey(name, control)) || getDynamicFieldTip(name, fieldLabel, control);
             const hint = getControlIssueHint(control, name, fieldLabel);
-            const el = document.getElementById(`copilot-${name}`);
-            if (el) renderCopilotContent(el, fieldLabel, known.guide, known.example, hint);
+            if (currentActiveFieldName === name) updateAsideGuide(fieldLabel, known.guide, known.example, hint);
           });
           if (control.tagName === "SELECT") {
             control.addEventListener("change", () => {
@@ -2734,17 +2698,16 @@
           if (response.type === "FIELD_GUIDANCE_RESPONSE") {
             const guide = response.guide || response.what;
             const example = response.example || response.how;
-            const activeEl = document.getElementById(`copilot-${response.fieldName}`);
             const ctrl = (isSimplified ? $("simplifiedView")?.querySelector(`[data-field="${escapeCssId(response.fieldName)}"]`) : null) || form.elements[response.fieldName];
             const cacheKey = getFieldCacheKey(response.fieldName, ctrl);
             if (response.source && response.source !== "OFFLINE_FALLBACK") {
               clientFieldCache.set(cacheKey, { guide, example });
             }
-            const label = activeEl?.dataset.label || response.fieldName;
+            const label = $("asideFieldGuide")?.dataset.label || getReadableLabel(ctrl, response.fieldName);
             const issueHint = response.fixHint || getControlIssueHint(ctrl, response.fieldName, label);
             const expectedSub = response.fieldName === "idNumber" ? getSelectedIdType(ctrl) : "";
             if (currentActiveFieldName === response.fieldName && (!response.subType || response.subType === expectedSub)) {
-              if (activeEl) renderCopilotContent(activeEl, label, guide, example, issueHint);
+              updateAsideGuide(label, guide, example, issueHint);
             }
             log(`Loaded guidance for ${label}.`);
             return;
@@ -2934,8 +2897,7 @@
       if (fname && fname === currentActiveFieldName) {
         const lbl = getReadableLabel(control, fname);
         const known = clientFieldCache.get(getFieldCacheKey(fname, control)) || getDynamicFieldTip(fname, lbl, control);
-        const el = document.getElementById(`copilot-${fname}`);
-        if (el) renderCopilotContent(el, lbl, known.guide, known.example, issueHint);
+        updateAsideGuide(lbl, known.guide, known.example, issueHint);
       }
     });
     formArea.addEventListener("focusout", event => {
@@ -2952,8 +2914,7 @@
         lastFrictionAt = Date.now();
         updateCognitiveScore();
         const known = clientFieldCache.get(getFieldCacheKey(fname, control)) || getDynamicFieldTip(fname, lbl, control);
-        const el = document.getElementById(`copilot-${fname}`);
-        if (el) renderCopilotContent(el, lbl, known.guide, known.example, hint);
+        updateAsideGuide(lbl, known.guide, known.example, hint);
       }
     });
     formArea.addEventListener("focusin", event => {
